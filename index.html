@@ -57,9 +57,7 @@ button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
 .badge{background:var(--cream);color:var(--ink);border-radius:18px;padding:14px;text-align:center;font-weight:600}
 .badge span{display:block;font-size:2.4rem}.badge.off{filter:grayscale(1);opacity:.4}
-svg.garden{width:100%;height:auto;border-radius:20px;display:block;box-shadow:0 10px 30px #0007}
 .pop{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,1.6,.4,1) both}@keyframes grow{from{transform:scale(0)}}
-.water{stroke-dasharray:14 10;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}
 .confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:9}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .note{font-size:.85rem;opacity:.75;text-align:center;margin-top:16px}
 .field{width:100%;min-height:56px;border-radius:16px;border:2px solid #0b6b4f44;padding:8px 16px;font:inherit;font-size:1.2rem;text-align:center;margin-top:6px;background:#fff;color:var(--ink)}
@@ -70,6 +68,12 @@ svg.garden{width:100%;height:auto;border-radius:20px;display:block;box-shadow:0 
 .who{font-family:Amiri,serif;font-size:clamp(2rem,10vw,3rem);color:var(--gold);line-height:1.5;overflow-wrap:anywhere}
 .cert{border:4px double var(--gold);text-align:center}.cert .who{color:var(--green)}
 .hello{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;color:var(--cream);border-radius:99px;padding:8px 18px;min-height:48px;margin-bottom:12px;max-width:100%}
+.scene{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:linear-gradient(#0f5c45,#042A20);box-shadow:0 14px 40px #0008;border:1px solid #e0b23a66}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(var(--sat)) contrast(1.04);animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.12)}}
+.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 10%,#ffd9734d,transparent),linear-gradient(transparent 50%,#021a14e6)}
+.sparks{position:absolute;inset:0;z-index:1;pointer-events:none}.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd36b99;animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:0;transform:translateY(8px)}50%{opacity:1;transform:translateY(-8px)}}
+.scene figcaption{position:absolute;z-index:2;inset:auto 10px 10px;color:#fff}.scene .bar{height:6px;margin-bottom:8px}
+.scene ul{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none}.scene li{background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff40;border-radius:14px;padding:4px;text-align:center;font-size:.8rem}.scene li span{display:block;font-size:1.2rem}.scene li b{color:#ffd973;font-size:1rem}
 footer{text-align:center;font-size:.8rem;opacity:.65;margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -101,16 +105,12 @@ const sum=i=>L.slice(0,S.done).reduce((a,l)=>a+l[i],0);
 let AC;function tone(f){if(S.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
 function party(){const e=["✨","🌸","⭐","🌿"];for(let i=0;i<36;i++){const p=document.createElement("span");p.className="confetti";p.textContent=e[i%4];p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.append(p);setTimeout(()=>p.remove(),5000)}[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f),i*130))}
 
+// real photo (Unsplash license); its colour and life grow with progress
+const PHOTO="https://images.unsplash.com/photo-1785081088443-8bb3657d4992?auto=format&fit=crop&q=75&w=";
 function garden(){
-  const g=sum(11),p=sum(10)/2,c=sum(9),r=sum(12);
-  // deterministic scatter so items stay put between visits
-  const at=(i,s)=>((i*s)%97)/97;
-  let h=`<svg class="garden" viewBox="0 0 600 340" role="img" aria-label="جنّتك: ${g} حديقة، ${sum(10)} نخلة، ${c} قصر، ${r} نهر"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8FD3F4"/><stop offset="1" stop-color="#FDF8EE"/></linearGradient></defs><rect width="600" height="340" fill="url(#sk)"/><circle cx="520" cy="55" r="28" fill="#E0B23A"/><path d="M0 190Q150 120 300 185T600 175V340H0Z" fill="#7cc59a"/><path d="M0 220Q200 180 380 225T600 215V340H0Z" fill="#2E8B57"/>`;
-  for(let i=0;i<r;i++){const y=232+i*13;h+=`<path d="M0 ${y}q75 -16 150 0t150 0t150 0t150 0" fill="none" stroke="#8FD3F4" stroke-width="8"/><path class="water" d="M0 ${y}q75 -16 150 0t150 0t150 0t150 0" fill="none" stroke="#fff" stroke-width="2"/>`}
-  for(let i=0;i<c;i++){const x=30+(i%5)*112+(i>4?50:0),y=i>4?150:185;h+=`<g transform="translate(${x} ${y})"><g class="pop"><rect y="10" width="60" height="38" fill="#FDF8EE" stroke="#E0B23A" stroke-width="2"/><path d="M14 10Q30 -22 46 10Z" fill="#E0B23A"/><path d="M-6 48V4L0 -8 6 4V48M54 48V4l6-12 6 12v44" fill="#f4e6c0" stroke="#E0B23A"/><path d="M23 48V32a7 7 0 0 1 14 0v16Z" fill="#0B6B4F"/></g></g>`}
-  for(let i=0;i<p;i++){const x=20+at(i+1,37)*560,y=262+at(i+3,53)*50;h+=`<g transform="translate(${x} ${y})"><g class="pop" style="animation-delay:${i*.02}s"><path d="M-3 22Q0 0 -1 -16h5Q3 2 4 22Z" fill="#8a5a2b"/><path d="M1-16q-18-10-24 6q14-8 24-6q-10-20-22-12q14-1 22 12q2-22 18-18q-12 4-18 18q18-16 27 0q-14-6-27 0" fill="#0B6B4F"/></g></g>`}
-  for(let i=0;i<g*4;i++){const x=10+at(i+5,61)*580,y=300+at(i+2,29)*34;h+=`<g transform="translate(${x} ${y})"><g class="pop"><path d="M0 0v9" stroke="#0B6B4F" stroke-width="2"/><circle r="5" fill="${["#FF8FB1","#FDF8EE","#E0B23A","#2CC7B8"][i%4]}"/><circle r="2" fill="#a7761a"/></g></g>`}
-  return h+"</svg>";
+  const d=S.done,items=[["🌴",sum(10),"نخلة"],["🌷",sum(11),"حديقة"],["💧",sum(12),"نهر"],["🕌",sum(9),"قصر"]];
+  const sparks=Array.from({length:6+d*2},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+17)%90}%;animation-delay:${(i%7)*.4}s"></i>`).join("");
+  return `<figure class="scene" style="--sat:${.75+d*.05}"><img src="${PHOTO}900" srcset="${PHOTO}600 600w, ${PHOTO}900 900w, ${PHOTO}1400 1400w" sizes="(max-width:672px) 100vw, 640px" alt="حديقة خضراء بنخيل ونهر" onerror="this.hidden=true"><div class="sparks" aria-hidden="true">${sparks}</div><figcaption${d?"":" hidden"}><div class="bar" aria-hidden="true"><i style="width:${d*10}%"></i></div><ul>${items.map(([e,n,l])=>`<li><span>${e}</span><b>${ar(n)}</b> ${l}</li>`).join("")}</ul></figcaption></figure>`;
 }
 
 function head(){
