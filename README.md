@@ -2,7 +2,7 @@
 
 لعبة تعليمية تفاعلية تشجّع على الذكر وقراءة القرآن.
 
-**العب الآن:** https://jannati.surge.sh
+**العب الآن:** https://janna.surge.sh
 
 برمجة وتصميم: المستر محمد بهاء — Developed & Designed by Mr. Mohamed Bahaa
 
