@@ -62,6 +62,14 @@ svg.garden{width:100%;height:auto;border-radius:20px;display:block;box-shadow:0 
 .water{stroke-dasharray:14 10;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}
 .confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:9}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .note{font-size:.85rem;opacity:.75;text-align:center;margin-top:16px}
+.field{width:100%;min-height:56px;border-radius:16px;border:2px solid #0b6b4f44;padding:8px 16px;font:inherit;font-size:1.2rem;text-align:center;margin-top:6px;background:#fff;color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.picks input{position:absolute;opacity:0}
+.picks span{display:grid;place-items:center;min-width:56px;min-height:56px;padding:0 14px;border-radius:16px;border:2px solid #0b6b4f33;background:#fff;font-size:1.3rem;cursor:pointer}
+.picks input:checked+span{border-color:var(--green);background:#dff5e8}.picks input:focus-visible+span{outline:3px solid var(--sky)}
+.who{font-family:Amiri,serif;font-size:clamp(2rem,10vw,3rem);color:var(--gold);line-height:1.5;overflow-wrap:anywhere}
+.cert{border:4px double var(--gold);text-align:center}.cert .who{color:var(--green)}
+.hello{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;color:var(--cream);border-radius:99px;padding:8px 18px;min-height:48px;margin-bottom:12px;max-width:100%}
 footer{text-align:center;font-size:.8rem;opacity:.65;margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -84,7 +92,7 @@ const L=[
 ["الجنّة الكبرى","👑","عميد الجنّة",[["الله أكبر",60],"اقرأ سورة الواقعة"],"أيّ سورة تعدل ثلث القرآن الكريم؟",["الإخلاص","الكافرون","الفلق"],0,"سورة الإخلاص","«قل هو الله أحد».",3,10,3,1,2,60],
 ["البنّاء الماهر","🏆","البنّاء الماهر",[["لا إله إلا الله",100],"اقرأ صفحة كاملة من القرآن"],"أيّ هذه الأعمال من أحبّ الأعمال إلى الله؟",["تأخير الصلاة","الصلاة في وقتها","كثرة السهر"],1,"الصلاة في وقتها","شيء له وقت محدّد.",2,10,4,1,3,100]];
 const DAILY=["اقرأ صفحة من القرآن الكريم","سبّح الله وكبّره واحمده ٣٣ مرة","استغفر الله ١٠ مرات","صلِّ على النبي ﷺ ١٠ مرات","افعل عملًا طيّبًا لأحد أفراد أسرتك"];
-const fresh=()=>({done:0,taps:{},checks:{},day:"",daily:[],mute:false});
+const fresh=()=>({done:0,taps:{},checks:{},day:"",daily:[],mute:false,name:"",av:"🧒",g:"m"});
 let S=fresh();try{S={...S,...JSON.parse(localStorage.jannati||"{}")}}catch(e){}
 const save=()=>{try{localStorage.jannati=JSON.stringify(S)}catch(e){}};
 const $=q=>document.querySelector(q),app=$("#app");
@@ -107,14 +115,21 @@ function garden(){
 
 function head(){
   const h=$("header");h.hidden=false;
-  h.innerHTML=`<button class="chip" data-go="map">🗺️ الخريطة</button><b>⭐ ${ar(S.done*150)}</b><span><button class="chip" data-go="board">🌴 جنّتي</button> <button class="chip" id="mute" aria-label="تشغيل أو كتم الصوت">${S.mute?"🔇":"🔊"}</button></span>`;
+  h.innerHTML=`<button class="chip" data-go="map">🗺️ الخريطة</button><button class="chip" data-go="profile" aria-label="ملفي الشخصي">${S.av}</button><b>⭐ ${ar(S.done*150)}</b><span><button class="chip" data-go="board">🌴 جنّتي</button> <button class="chip" id="mute" aria-label="تشغيل أو كتم الصوت">${S.mute?"🔇":"🔊"}</button></span>`;
   $("#mute").onclick=()=>{S.mute=!S.mute;save();head()};
 }
 const V={};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const g=(m,f)=>S.g==="f"?f:m,nm=()=>esc(S.name),title=()=>g("البطل","البطلة");
+const CHEER=[n=>`ما شاء الله يا ${n}! أول بذرة خير في جنّتك`,n=>`يا ${n}، نخيلك ${g("بدأ","بدأ")} يعلو بذكرك`,n=>`رائع يا ${n}! الأنهار تجري في جنّتك`,n=>`نوّر الله قلبك يا ${n} كما أنرت قصرك`,n=>`يا ${n}، حدائقك تزهر باستغفارك`,n=>`${g("أنت","أنتِ")} ${g("مثابر","مثابرة")} يا ${n}، وقصورك تشهد`,n=>`بارك الله فيك يا ${n}، همّتك عالية`,n=>`يا ${n}، جمال خُلقك أجمل من كل شيء`,n=>`اقتربت يا ${n}! خطوة واحدة وتكتمل رحلتك`,n=>`الله أكبر يا ${n}! ${g("أتممت","أتممتِ")} الرحلة كلها`];
 function go(n,a){head();if(n==="cover")$("header").hidden=true;app.innerHTML="";const s=document.createElement("div");s.className="screen";app.append(s);V[n](s,a);scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go,+b.dataset.i||0)});
 
-V.cover=s=>s.innerHTML=`<div class="center" style="padding-top:8vh"><p style="letter-spacing:.2em" dir="ltr">My Paradise</p><h1>جَنَّتِي</h1><p style="margin:6px 0 18px">ابنِ جنّتك الخيالية بالأعمال الصالحة</p>${garden()}<button class="btn" data-go="${S.done?"map":"how"}">${S.done?"أكمل رحلتك":"ابدأ رحلتك"}</button>${S.done?'<button class="btn ghost" data-go="how">كيف تلعب؟</button>':""}</div>`;
+V.cover=s=>s.innerHTML=`<div class="center" style="padding-top:8vh"><p style="letter-spacing:.2em" dir="ltr">My Paradise</p><h1>جَنَّتِي</h1>${S.name?`<button class="hello" data-go="profile">${S.av} أهلًا ${g("يا بطل","يا بطلة")}: <b>${nm()}</b></button>`:""}<p style="margin:6px 0 18px">ابنِ جنّتك الخيالية بالأعمال الصالحة</p>${garden()}<button class="btn" data-go="${!S.name?"profile":S.done?"map":"how"}">${S.done?"أكمل رحلتك":"ابدأ رحلتك"}</button>${S.done?'<button class="btn ghost" data-go="how">كيف تلعب؟</button>':""}</div>`;
+V.profile=s=>{const first=!S.name;
+  const pick=(k,list)=>list.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}" ${S[k]===v?"checked":""}><span>${l}</span></label>`).join("");
+  s.innerHTML=`<form class="card center"><h2>ملفي الشخصي</h2><label for="nm"><b>ما اسمك؟</b></label><input class="field" id="nm" maxlength="30" required autocomplete="given-name" value="${nm()}" placeholder="اكتب اسمك هنا"><div class="picks">${pick("g",[["m","بطل"],["f","بطلة"]])}</div><p><b>اختر صورتك</b></p><div class="picks">${pick("av",["🧒","👦","👧","🦁","🦋","🌟","🐝","🕊️"].map(a=>[a,a]))}</div>${first?"":`<p>⭐ ${ar(S.done*150)} نقطة · 🏅 ${ar(S.done)} شارة · المستوى ${ar(S.done)}</p>`}<button class="btn">${first?"هيا نبدأ":"حفظ"}</button></form>`;
+  const f=s.querySelector("form");f.onsubmit=e=>{e.preventDefault();const n=f.nm.value.trim();if(!n){f.nm.value="";f.nm.reportValidity();return}S.name=n;S.g=f.elements.g.value;S.av=f.elements.av.value;save();go(first&&!S.done?"how":"map")}};
 V.how=s=>s.innerHTML=`<div class="card"><h2>كيف تلعب؟</h2>${["اقرأ مهمّتك في كل مرحلة وأنجزها في الواقع","أجب عن سؤال المرحلة؛ والخطأ لا عقاب عليه، فحاول من جديد","افتح هديّتك وشاهد جنّتك الخيالية تكبر"].map((t,i)=>`<div class="task"><b>${ar(i+1)}.</b> ${t}</div>`).join("")}<p class="note">هذه اللعبة خيال تعليمي جميل يشجّعنا على الأعمال الصالحة، أما حقيقة الجنّة ونعيمها فلا يعلمها إلا الله تعالى.</p><button class="btn" data-go="map">إلى خريطة المراحل</button></div>`;
 V.map=s=>{s.innerHTML=`<h2>خريطة جنّتي</h2><div class="bar" role="progressbar" aria-valuenow="${S.done*10}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.done*10}%"></i></div><p class="center">أنجزت ${ar(S.done)} من ${ar(10)} مراحل</p><div class="map">${L.map((l,i)=>`<button class="node ${i<S.done?"done":i===S.done?"now":""}" data-go="level" data-i="${i}" ${i>S.done?"disabled":""}><span class="n">${i<S.done?"✓":i>S.done?"🔒":ar(i+1)}</span><span><b>${l[1]} ${l[0]}</b><small>${i<S.done?"مكتملة":i===S.done?"مرحلتك الحالية":"مغلقة"}</small></span></button>`).join("")}</div><button class="btn" data-go="daily">🌙 تحدّي اليوم</button><button class="btn ghost" data-go="badges">🏅 الشارات</button><button class="btn ghost" data-go="cover">الغلاف</button>${S.done===10?'<button class="btn ghost" data-go="end">🎉 الاحتفال الكبير</button>':""}`};
 
@@ -132,17 +147,17 @@ V.quiz=(s,i)=>{const l=L[i];
   s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(locked)return;if(+b.dataset.j!==l[6]){b.classList.add("bad");b.disabled=true;tone(200);$("#msg").textContent="لا بأس، حاول مرة أخرى! تلميح: "+l[8];return}
     locked=true;b.classList.add("good");const first=i===S.done;if(first){S.done++;save()}setTimeout(()=>go("win",i),600)})};
 
-V.win=(s,i)=>{const l=L[i];s.innerHTML=`<div class="card center"><h2>أحسنت! لقد أنجزت مهمّتك.</h2><p>الإجابة الصحيحة: <b>${l[7]}</b></p><div style="font-size:5rem" class="pop">${l[1]}</div><p>شارة جديدة: <b>«${l[2]}»</b><br>+${ar(150)} نقطة</p><button class="btn" data-go="board">🎁 افتح هديّتك</button></div>`;party()};
+V.win=(s,i)=>{const l=L[i];s.innerHTML=`<div class="card center"><h2>${g("أحسنت","أحسنتِ")}!</h2><p class="who">${S.av} ${nm()}</p><p><b>${CHEER[i](nm())}</b></p><p>الإجابة الصحيحة: <b>${l[7]}</b></p><div style="font-size:5rem" class="pop">${l[1]}</div><p>شارة جديدة: <b>«${l[2]}»</b><br>+${ar(150)} نقطة</p><button class="btn" data-go="board">🎁 افتح هديّتك</button></div>`;party()};
 
 V.board=s=>{const d=S.done,st=[["القصور المفتوحة",sum(9)],["النخيل المزروع",sum(10)],["الحدائق",sum(11)],["الأنهار",sum(12)],["الأرض (فدّان خيالي)",sum(13)],["عدّاد الذكر",sum(14)],["تقدّم القرآن",d*10]];
-  s.innerHTML=`<h2>لوحة جنّتي</h2>${garden()}<p class="center">البنّاء الصغير · المستوى ${ar(d)} من ${ar(10)}</p><div class="stats">${st.map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===6?"٪":""}</b>${k}</div>`).join("")}</div><p class="center">${d<10?"الإنجاز التالي: «"+L[d][2]+"»":"أنجزت كل الشارات!"}</p><button class="btn" data-go="${d<10?"level":"end"}" data-i="${d}">${d<10?"المرحلة "+ar(d+1):"الاحتفال الكبير"}</button>`};
+  s.innerHTML=`<h2>جنّة ${nm()||"جنّتي"}</h2>${garden()}<p class="center">${g("البنّاء الصغير","البنّاءة الصغيرة")} · المستوى ${ar(d)} من ${ar(10)}</p><div class="stats">${st.map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===6?"٪":""}</b>${k}</div>`).join("")}</div><p class="center">${d<10?"الإنجاز التالي: «"+L[d][2]+"»":"أنجزت كل الشارات!"}</p><button class="btn" data-go="${d<10?"level":"end"}" data-i="${d}">${d<10?"المرحلة "+ar(d+1):"الاحتفال الكبير"}</button>`};
 V.badges=s=>s.innerHTML=`<h2>شارات الإنجاز</h2><div class="badges">${L.map((l,i)=>`<div class="badge ${i<S.done?"":"off"}"><span>${l[1]}</span>${l[2]}</div>`).join("")}</div><button class="btn" data-go="map">الخريطة</button>`;
 V.daily=s=>{const today=new Date().toDateString();if(S.day!==today){S.day=today;S.daily=[];save()}
   s.innerHTML=`<div class="card"><h2>تحدّي اليوم</h2>${DAILY.map((t,i)=>`<label class="task check"><input type="checkbox" data-j="${i}" ${S.daily[i]?"checked":""}> ${t}</label>`).join("")}<p class="center" id="c"></p><button class="btn" data-go="map">الخريطة</button></div>`;
   const all=()=>DAILY.every((_,i)=>S.daily[i]),paint=()=>$("#c").textContent=all()?"ما شاء الله! أتممت تحدّي اليوم 🌟":"أنجزت "+ar(S.daily.filter(Boolean).length)+" من "+ar(DAILY.length);
   s.querySelectorAll("input").forEach(c=>c.onchange=()=>{S.daily[c.dataset.j]=c.checked;save();paint();if(all())party()});paint()};
-V.end=s=>{s.innerHTML=`<div class="center"><h2>مبارك!</h2><p>لقد أتممت رحلتك في بناء جنّتك الخيالية بالأعمال الصالحة.<br>واصل قراءة القرآن وذكر الله كل يوم، وتسابق في الخيرات.</p>${garden()}<div class="card" style="margin-top:14px"><h2>شكر وتقدير</h2><p>برمجة وتصميم<br><b>المستر محمد بهاء</b></p><p dir="ltr">Developed &amp; Designed by<br><b>Mr. Mohamed Bahaa</b></p></div><button class="btn" id="again">العب من جديد</button></div>`;party();
-  $("#again").onclick=()=>{if(confirm("سيتم مسح تقدّمك والبدء من جديد. متأكد؟")){S={...fresh(),mute:S.mute};save();go("cover")}}};
+V.end=s=>{if(!S.name)return go("profile");s.innerHTML=`<div class="center"><h2>ألف مبارك!</h2><div class="card cert"><div style="font-size:4rem">${S.av}</div><p>🏆 شهادة تقدير إلى ${title()}</p><p class="who">${nm()}</p><p>${g("لقد أضأت","لقد أضأتِ")} رحلتك بالذكر والقرآن، وصبرت حتى اكتملت جنّتك الخيالية.<br>قلبك الذاكر كنزٌ غالٍ، وهمّتك تستحق كل التصفيق 👏<br><b>جعلك الله من أهل الجنّة، وبارك فيك وفي والديك.</b></p><p>${g("واصل","واصلي")} قراءة القرآن وذكر الله كل يوم، و${g("تسابق","تسابقي")} في الخيرات.</p></div>${garden()}<div class="card" style="margin-top:14px"><h2>شكر وتقدير</h2><p>برمجة وتصميم<br><b>المستر محمد بهاء</b></p><p dir="ltr">Developed &amp; Designed by<br><b>Mr. Mohamed Bahaa</b></p></div><button class="btn" id="again">العب من جديد</button></div>`;party();
+  $("#again").onclick=()=>{if(confirm("سيتم مسح تقدّمك والبدء من جديد. متأكد؟")){S={...fresh(),mute:S.mute,name:S.name,av:S.av,g:S.g};save();go("cover")}}};
 go("cover");
 </script>
 </body>
