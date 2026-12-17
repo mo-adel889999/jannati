@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#042A20">
 <title>جَنَّتِي | لعبة الذكر والقرآن للأطفال</title>
-<meta name="description" content="ابنِ جنّتك الخيالية بالأعمال الصالحة: ١٠ مراحل، شارات، تحدّي يومي، وشهادة تقدير باسمك 🌴">
+<meta name="description" content="ابنِ جنّتك الخيالية بالأعمال الصالحة: ٢٠ مرحلة، شارات، تحدّي يومي، وشهادة تقدير باسمك 🌴">
 <meta name="author" content="المستر محمد بهاء">
 <link rel="canonical" href="https://janna.surge.sh/">
 <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://janna.surge.sh/">
 <meta property="og:title" content="جَنَّتِي | لعبة الذكر والقرآن للأطفال">
-<meta property="og:description" content="ابنِ جنّتك الخيالية بالأعمال الصالحة: ١٠ مراحل، شارات، تحدّي يومي، وشهادة تقدير باسمك 🌴">
+<meta property="og:description" content="ابنِ جنّتك الخيالية بالأعمال الصالحة: ٢٠ مرحلة، شارات، تحدّي يومي، وشهادة تقدير باسمك 🌴">
 <meta property="og:image" content="https://janna.surge.sh/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -80,12 +80,23 @@ button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .who{font-family:Amiri,serif;font-size:clamp(2rem,10vw,3rem);color:var(--gold);line-height:1.5;overflow-wrap:anywhere}
 .cert{border:4px double var(--gold);text-align:center}.cert .who{color:var(--green)}
 .hello{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;color:var(--cream);border-radius:99px;padding:8px 18px;min-height:48px;margin-bottom:12px;max-width:100%}
-.scene{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:linear-gradient(#0f5c45,#042A20);box-shadow:0 14px 40px #0008;border:1px solid #e0b23a66}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(var(--sat)) contrast(1.04);animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.12)}}
-.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 10%,#ffd9734d,transparent),linear-gradient(transparent 50%,#021a14e6)}
-.sparks{position:absolute;inset:0;z-index:1;pointer-events:none}.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd36b99;animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:0;transform:translateY(8px)}50%{opacity:1;transform:translateY(-8px)}}
-.scene figcaption{position:absolute;z-index:2;inset:auto 10px 10px;color:#fff}.scene .bar{height:6px;margin-bottom:8px}
-.scene ul{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none}.scene li{background:#ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff40;border-radius:14px;padding:4px;text-align:center;font-size:.8rem}.scene li span{display:block;font-size:1.2rem}.scene li b{color:#ffd973;font-size:1rem}
+.scene{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:linear-gradient(#0f5c45,#042A20);box-shadow:0 14px 40px #0008;border:1px solid #e0b23a66;isolation:isolate}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--f);transition:filter 1s}
+.scene.build{cursor:crosshair}
+.sparks{position:absolute;inset:0;z-index:99;pointer-events:none}.sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd36b99;animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:0;transform:translateY(8px)}50%{opacity:1;transform:translateY(-8px)}}
+.tag{position:absolute;z-index:100;top:8px;inset-inline-start:8px;background:#021a14b3;border-radius:99px;padding:2px 12px;font-size:.8rem;color:#fff}
+.gift{position:absolute;width:15%;min-width:48px;aspect-ratio:4/5;padding:0;background:none;transform:translate(-50%,-70%) scale(var(--s));filter:drop-shadow(0 8px 5px #0009);touch-action:none;animation:plant .6s cubic-bezier(.2,1.6,.4,1) both}
+.scene:not(.build) .gift{pointer-events:none}
+.gift img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 10px 10px;border:2px solid var(--gold);display:block;pointer-events:none}
+@keyframes plant{from{opacity:0;transform:translate(-50%,-110%) scale(.2)}}
+.gift.wiggle img{animation:wig .6s}@keyframes wig{25%{transform:rotate(-8deg) scale(1.15)}75%{transform:rotate(8deg) scale(1.15)}}
+.bubble{position:absolute;z-index:101;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--green);font-weight:800;border-radius:99px;padding:4px 16px;white-space:nowrap;max-width:96%;font-size:.9rem;pointer-events:none;animation:in .3s both}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.pick{display:grid;justify-items:center;gap:2px;padding:6px;border-radius:16px;background:#ffffff14;color:inherit;font-size:.8rem;border:2px solid transparent;min-width:72px}
+.card .pick{background:#0b6b4f14}.pick.on{border-color:var(--gold);background:#e0b23a33}
+.pick img{width:56px;height:70px;object-fit:cover;border-radius:999px 999px 8px 8px;border:2px solid var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.tabs .chip{white-space:nowrap;flex:none}.tabs .on{background:var(--gold);color:#2b1d00;font-weight:800}
+.world{margin-top:18px}.banner{display:grid;align-content:end;width:100%;min-height:110px;border-radius:20px;background-size:cover;background-position:center;color:#fff;text-align:start;padding:10px 16px}.banner b{font-size:1.25rem;color:#ffd973}
 footer{text-align:center;font-size:.8rem;opacity:.65;margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -93,59 +104,78 @@ footer{text-align:center;font-size:.8rem;opacity:.65;margin-top:24px}
 <body>
 <header hidden></header>
 <main id="app" aria-live="polite"></main>
-<footer>برمجة وتصميم: المستر محمد بهاء · Developed &amp; Designed by Mr. Mohamed Bahaa</footer>
+<footer>تصميم وفكرة: مستر محمد بهاء</footer>
 <script>
 // [title, icon, badge, tasks(text | [dhikr,count]), question, options, correct index, answer, hint, palaces, palms, gardens, rivers, land, dhikr]
 const L=[
 ["الحديقة الأولى","🌱","البذرة",[["سبحان الله",20],"اقرأ سورة الفاتحة"],"كم عدد آيات سورة الفاتحة؟",["٥","٧","٩"],1,"سبع آيات","تُسمّى «السبع المثاني».",0,0,1,0,1,20],
 ["بستان النخيل","🌴","غارس النخيل",[["الحمد لله",50],"اقرأ سورة الإخلاص"],"كم عدد أركان الإسلام؟",["٣","٥","٧"],1,"خمسة أركان","تبدأ بالشهادتين وتنتهي بالحج.",0,10,1,0,1,50],
 ["مملكة الأنهار","🏞️","حارس الأنهار",[["الله أكبر",30],"اقرأ سورة الكوثر"],"أيّ هذه السور سُمّيت باسم نهرٍ في الجنة؟",["الفلق","الكوثر","الإخلاص"],1,"سورة الكوثر","أقصر سورة في القرآن.",0,0,1,2,0,30],
-["قصر النور","🕌","باني النور",["اقرأ ثلاث آيات من القرآن بتدبّر",["صلِّ على النبي ﷺ",10]],"كم عدد آيات سورة الإخلاص؟",["٣","٤","٥"],1,"أربع آيات","اقرأها وعُدّ الآيات.",1,0,0,0,1,10],
+["قصر النور","🕌","باني النور",["اقرأ ثلاث آيات من القرآن بتدبّر",["اللهم صلِّ وسلِّم على نبيّنا محمد",10]],"كم عدد آيات سورة الإخلاص؟",["٣","٤","٥"],1,"أربع آيات","اقرأها وعُدّ الآيات.",1,0,0,0,1,10],
 ["مملكة الحدائق","🌷","سيّد الحدائق",[["أستغفر الله",40],"اقرأ سورة الناس"],"ما معنى «أستغفر الله»؟",["أحمد الله","أطلب المغفرة من الله","أشكر الله"],1,"أطلب المغفرة","الكلمة من «المغفرة».",0,10,2,1,2,40],
 ["القصور الكبرى","🏰","صاحب القصور",["اقرأ آية الكرسي",["سبحان الله",30]],"ما أطول سورة في القرآن الكريم؟",["البقرة","يس","الكهف"],0,"سورة البقرة","تأتي بعد الفاتحة.",2,0,1,0,1,30],
 ["جنّات الخلد","✨","ذاكر الخلد",[["سبحان الله",100],"اقرأ سورة الملك"],"كم عدد أركان الإيمان؟",["٤","٥","٦"],2,"ستة أركان","الله وملائكته وكتبه ورسله واليوم الآخر و…",0,20,3,1,2,100],
 ["مملكة الجمال","🦋","فنّان الجمال",[["الحمد لله",50],"اقرأ سورة الرحمن"],"كم عدد سور القرآن الكريم؟",["١١٤","١٠٠","١٢٤"],0,"١١٤ سورة","أكثر من مئة وعشرة.",2,0,2,2,2,50],
-["الجنّة الكبرى","👑","عميد الجنّة",[["الله أكبر",60],"اقرأ سورة الواقعة"],"أيّ سورة تعدل ثلث القرآن الكريم؟",["الإخلاص","الكافرون","الفلق"],0,"سورة الإخلاص","«قل هو الله أحد».",3,10,3,1,2,60],
-["البنّاء الماهر","🏆","البنّاء الماهر",[["لا إله إلا الله",100],"اقرأ صفحة كاملة من القرآن"],"أيّ هذه الأعمال من أحبّ الأعمال إلى الله؟",["تأخير الصلاة","الصلاة في وقتها","كثرة السهر"],1,"الصلاة في وقتها","شيء له وقت محدّد.",2,10,4,1,3,100]];
+["الجنّة الكبرى","👑","عميد البنّائين",[["الله أكبر",60],"اقرأ سورة الواقعة"],"أيّ سورة تعدل ثلث القرآن الكريم؟",["الإخلاص","الكافرون","الفلق"],0,"سورة الإخلاص","«قل هو الله أحد».",3,10,3,1,2,60],
+["البنّاء الماهر","🏆","البنّاء الماهر",[["لا إله إلا الله",100],"اقرأ صفحة كاملة من القرآن"],"أيّ هذه الأعمال من أحبّ الأعمال إلى الله؟",["تأخير الصلاة","الصلاة في وقتها","كثرة السهر"],1,"الصلاة في وقتها","شيء له وقت محدّد.",2,10,4,1,3,100],
+["واحة الصباح","🌅","ذاكر الصباح",[["سبحان الله وبحمده",33],"اقرأ سورة الفلق"],"كم عدد الصلوات المفروضة في اليوم والليلة؟",["٣","٥","٧"],1,"خمس صلوات","تبدأ بالفجر وتنتهي بالعشاء.",0,5,1,0,1,33],
+["نخلة الذكر","🌳","زارع النخلة",[["سبحان الله العظيم وبحمده",20],"اقرأ سورة النصر"],"في أيّ شهرٍ يصوم المسلمون؟",["شعبان","رمضان","شوّال"],1,"شهر رمضان","الشهر التاسع في التقويم الهجري.",0,20,1,0,1,20],
+["كنز الحديقة","💎","صاحب الكنز",[["لا حول ولا قوة إلا بالله",20],"اقرأ سورة العصر"],"أيّ ذِكرٍ قال عنه النبي ﷺ إنه «كنزٌ من كنوز الجنّة»؟",["بسم الله","لا حول ولا قوة إلا بالله","إن شاء الله"],1,"لا حول ولا قوة إلا بالله","هو الذِّكر الذي ردّدته في هذه المرحلة.",1,0,1,0,1,20],
+["روضة الصلاة على النبي","🌹","محبّ النبي ﷺ",[["اللهم صلِّ وسلِّم على نبيّنا محمد",10],"اقرأ سورة قريش"],"في أيّ مدينةٍ وُلد النبي محمد ﷺ؟",["مكة المكرّمة","المدينة المنوّرة","القدس"],0,"مكة المكرّمة","فيها الكعبة المشرّفة.",0,0,2,1,1,10],
+["بستان الكلمات الأربع","🍇","حافظ الكلمات",[["سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",25],"اقرأ سورة الفيل"],"ما آخر سورة في المصحف الشريف؟",["الفلق","الناس","الإخلاص"],1,"سورة الناس","تبدأ بـ«قل أعوذ بربّ الناس».",0,10,2,0,2,25],
+["نافورة الوضوء","⛲","صاحب الطهارة",["توضّأ وأحسِن وضوءك",["الحمد لله",33]],"ماذا نفعل قبل الصلاة لنكون على طهارة؟",["نتوضّأ","ننام","نأكل"],0,"نتوضّأ","نغسل فيه الوجه واليدين ونمسح الرأس ونغسل القدمين.",0,0,1,2,1,33],
+["بستان البِرّ","💖","البارّ بوالديه",["ساعِد والديك في عملٍ وقل لهما كلمة طيّبة",["ربِّ اغفر لي ولوالديَّ",10]],"أكمل الآية: «وبالوالدين …»",["إحسانًا","كلامًا","سلامًا"],0,"«وبالوالدين إحسانًا»","كلمة معناها: المعاملة الحسنة.",1,0,2,0,2,10],
+["مصباح القرآن","🏮","حامل المصباح",["اقرأ سورة القدر",["سبحان الله",33]],"في أيّ ليلةٍ أُنزل القرآن الكريم؟",["ليلة القدر","ليلة العيد","ليلة الجمعة"],0,"ليلة القدر","ليلة «خيرٌ من ألف شهر».",1,0,1,1,1,33],
+["حديقة الكلمة الطيّبة","🌼","صاحب الكلمة الطيّبة",["ابتسم لأهلك وقل لهم كلمة طيّبة","اقرأ سورة الماعون",["الحمد لله",33]],"أكمل الحديث: «الكلمة الطيّبة …»",["صدقة","هديّة","عادة"],0,"«الكلمة الطيّبة صدقة»","شيء نتقرّب به إلى الله ونُعطيه للمحتاج.",0,10,3,0,2,33],
+["بوّابة الشكر","🌙","الذاكر الشاكر",[["سبحان الله",33],["الحمد لله",33],["الله أكبر",34],"اقرأ آية الكرسي قبل النوم"],"كم عدد أجزاء القرآن الكريم؟",["٢٠","٣٠","٤٠"],1,"ثلاثون جزءًا","من يقرأ جزءًا كل يوم يختم القرآن في شهر.",2,10,3,1,3,100]];
 const DAILY=["اقرأ صفحة من القرآن الكريم","سبّح الله وكبّره واحمده ٣٣ مرة","استغفر الله ١٠ مرات","صلِّ على النبي ﷺ ١٠ مرات","افعل عملًا طيّبًا لأحد أفراد أسرتك"];
-const fresh=()=>({done:0,taps:{},checks:{},day:"",daily:[],mute:false,name:"",av:"🧒",g:"m"});
+const fresh=()=>({done:0,taps:{},checks:{},day:"",daily:[],mute:false,comp:[],placed:{},name:"",av:"🧒",g:"m"});
 let S=fresh();try{S={...S,...JSON.parse(localStorage.jannati||"{}")}}catch(e){}
+if(S.done){S.comp=[...new Set([...S.comp,...Array.from({length:S.done},(_,i)=>i)])];delete S.done}S.placed=S.placed||{};
 const save=()=>{try{localStorage.jannati=JSON.stringify(S)}catch(e){}};
 const $=q=>document.querySelector(q),app=$("#app");
 const ar=n=>Number(n).toLocaleString("ar-EG",{useGrouping:false});
-const sum=i=>L.slice(0,S.done).reduce((a,l)=>a+l[i],0);
+const sum=i=>L.reduce((a,l,k)=>a+(S.comp.includes(k)?l[i]:0),0);
+const has=i=>S.comp.includes(i),N=()=>S.comp.length,nextUp=()=>L.findIndex((_,i)=>!has(i));
+const img=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}&h=${h}`;
+// real photos, one per world and one per gift kind (Unsplash license)
+const WORLDS=[["المرج الأخضر","1495107334309-fcf20504a5ab"],["وادي النخيل والأنهار","1785081088443-8bb3657d4992"],["روضة الزهور","1596086221164-c8a4cac55e27"],["حديقة الشلالات","1564500601744-d5dfe4e7ab72"]];
+const GIFT={palm:["نخلة","1719735632174-90c3b4a16137","سبحان الله العظيم وبحمده"],rose:["ورود","1531874824027-2a0d33bd6338","الحمد لله"],water:["عين ماء","1482685945432-29a7abf2f466","سبحان الله"],fountain:["نافورة","1623522893241-9551cac302c4","الله أكبر"],fruit:["شجرة مثمرة","1597714026720-8f74c62310ba","الحمد لله رب العالمين"],bird:["طائر","1518992028580-6d57bd80f2dd","سبحان الله وبحمده"],lamp:["فانوس","1555488205-d5e67846cf40","لا إله إلا الله"]};
+const KINDS=Object.keys(GIFT),gifts=i=>[KINDS[i%7],KINDS[(i+3)%7]].map((k,n)=>({id:i+"-"+n,k}));
+const worldGifts=w=>S.comp.filter(i=>Math.floor(i/5)===w).flatMap(gifts);
 let AC;function tone(f){if(S.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
 function party(){const e=["✨","🌸","⭐","🌿"];for(let i=0;i<36;i++){const p=document.createElement("span");p.className="confetti";p.textContent=e[i%4];p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.append(p);setTimeout(()=>p.remove(),5000)}[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f),i*130))}
 
-// real photo (Unsplash license); its colour and life grow with progress
-const PHOTO="https://images.unsplash.com/photo-1785081088443-8bb3657d4992?auto=format&fit=crop&q=75&w=";
-function garden(){
-  const d=S.done,items=[["🌴",sum(10),"نخلة"],["🌷",sum(11),"حديقة"],["💧",sum(12),"نهر"],["🕌",sum(9),"قصر"]];
-  const sparks=Array.from({length:6+d*2},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+17)%90}%;animation-delay:${(i%7)*.4}s"></i>`).join("");
-  return `<figure class="scene" style="--sat:${.75+d*.05}"><img src="${PHOTO}900" srcset="${PHOTO}600 600w, ${PHOTO}900 900w, ${PHOTO}1400 1400w" sizes="(max-width:672px) 100vw, 640px" alt="حديقة خضراء بنخيل ونهر" onerror="this.hidden=true"><div class="sparks" aria-hidden="true">${sparks}</div><figcaption${d?"":" hidden"}><div class="bar" aria-hidden="true"><i style="width:${d*10}%"></i></div><ul>${items.map(([e,n,l])=>`<li><span>${e}</span><b>${ar(n)}</b> ${l}</li>`).join("")}</ul></figcaption></figure>`;
+function garden(w,build){
+  const n=S.comp.filter(i=>Math.floor(i/5)===w).length;
+  const placed=worldGifts(w).filter(x=>S.placed[x.id]).map(x=>{const[px,py]=S.placed[x.id],[name,id]=GIFT[x.k];
+    return `<button class="gift" data-id="${x.id}" data-k="${x.k}" aria-label="${name}" style="left:${px}%;top:${py}%;--s:${(.7+(py-45)/80).toFixed(2)};z-index:${Math.round(py)}" ${build?"":"tabindex=-1"}><img src="${img(id,160,200)}" alt="" draggable="false"></button>`}).join("");
+  const sparks=Array.from({length:4+n*4},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+17)%90}%;animation-delay:${(i%7)*.4}s"></i>`).join("");
+  return `<figure class="scene ${build?"build":""}" style="--f:saturate(${.35+n*.19}) brightness(${.7+n*.07})"><img class="bg" src="${img(WORLDS[w][1],900,765)}" alt="${WORLDS[w][0]}" onerror="this.hidden=true"><div class="sparks" aria-hidden="true">${sparks}</div>${placed}<span class="tag">${WORLDS[w][0]} · ${ar(n)}/${ar(5)}</span></figure>`;
 }
 
 function head(){
   const h=$("header");h.hidden=false;
-  h.innerHTML=`<button class="chip" data-go="map">🗺️ الخريطة</button><button class="chip" data-go="profile" aria-label="ملفي الشخصي">${S.av}</button><b>⭐ ${ar(S.done*150)}</b><span><button class="chip" data-go="board">🌴 جنّتي</button> <button class="chip" id="mute" aria-label="تشغيل أو كتم الصوت">${S.mute?"🔇":"🔊"}</button></span>`;
+  h.innerHTML=`<button class="chip" data-go="map">🗺️ الخريطة</button><button class="chip" data-go="profile" aria-label="ملفي الشخصي">${S.av}</button><b>⭐ ${ar(N()*150)}</b><span><button class="chip" data-go="board" data-i="-1">🌴 جنّتي</button> <button class="chip" id="mute" aria-label="تشغيل أو كتم الصوت">${S.mute?"🔇":"🔊"}</button></span>`;
   $("#mute").onclick=()=>{S.mute=!S.mute;save();head()};
 }
 const V={};
+const lastWorld=()=>N()?Math.floor(S.comp[N()-1]/5):0;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const g=(m,f)=>S.g==="f"?f:m,nm=()=>esc(S.name),title=()=>g("البطل","البطلة");
-const CHEER=[n=>`ما شاء الله يا ${n}! أول بذرة خير في جنّتك`,n=>`يا ${n}، نخيلك ${g("بدأ","بدأ")} يعلو بذكرك`,n=>`رائع يا ${n}! الأنهار تجري في جنّتك`,n=>`نوّر الله قلبك يا ${n} كما أنرت قصرك`,n=>`يا ${n}، حدائقك تزهر باستغفارك`,n=>`${g("أنت","أنتِ")} ${g("مثابر","مثابرة")} يا ${n}، وقصورك تشهد`,n=>`بارك الله فيك يا ${n}، همّتك عالية`,n=>`يا ${n}، جمال خُلقك أجمل من كل شيء`,n=>`اقتربت يا ${n}! خطوة واحدة وتكتمل رحلتك`,n=>`الله أكبر يا ${n}! ${g("أتممت","أتممتِ")} الرحلة كلها`];
+const CHEER=[n=>`ما شاء الله يا ${n}! أول بذرة خير في جنّتك`,n=>`يا ${n}، نخيلك ${g("بدأ","بدأ")} يعلو بذكرك`,n=>`رائع يا ${n}! الأنهار تجري في جنّتك`,n=>`نوّر الله قلبك يا ${n} كما أنرت قصرك`,n=>`يا ${n}، حدائقك تزهر باستغفارك`,n=>`${g("أنت","أنتِ")} ${g("مثابر","مثابرة")} يا ${n}، وقصورك تشهد`,n=>`بارك الله فيك يا ${n}، همّتك عالية`,n=>`يا ${n}، جمال خُلقك أجمل من كل شيء`,n=>`اقتربت يا ${n}! خطوة واحدة وتكتمل رحلتك`,n=>`الله أكبر يا ${n}! نصف الرحلة خلفك`,n=>`صباحك خير يا ${n}، وذكرك نور`,n=>`يا ${n}، غرست بذكرك خيرًا كثيرًا`,n=>`كنز عظيم يا ${n}، حافظ عليه`,n=>`ما أطيب لسانك يا ${n} بالصلاة على النبي ﷺ`,n=>`يا ${n}، كلماتك أزهرت بستانك`,n=>`طهارة ونور يا ${n}`,n=>`${g("بارّ","بارّة")} بوالديك يا ${n}، هنيئًا لك`,n=>`نوّر القرآن قلبك يا ${n}`,n=>`كلمتك الطيّبة صدقة يا ${n}`,n=>`سبحان من وفّقك يا ${n}، همّة لا تتوقف`];
 function go(n,a){head();if(n==="cover")$("header").hidden=true;app.innerHTML="";const s=document.createElement("div");s.className="screen";app.append(s);V[n](s,a);scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go,+b.dataset.i||0)});
 
-V.cover=s=>s.innerHTML=`<div class="center" style="padding-top:8vh"><p style="letter-spacing:.2em" dir="ltr">My Paradise</p><h1>جَنَّتِي</h1>${S.name?`<button class="hello" data-go="profile">${S.av} أهلًا ${g("يا بطل","يا بطلة")}: <b>${nm()}</b></button>`:""}<p style="margin:6px 0 18px">ابنِ جنّتك الخيالية بالأعمال الصالحة</p>${garden()}<button class="btn" data-go="${!S.name?"profile":S.done?"map":"how"}">${S.done?"أكمل رحلتك":"ابدأ رحلتك"}</button>${S.done?'<button class="btn ghost" data-go="how">كيف تلعب؟</button>':""}</div>`;
+V.cover=s=>s.innerHTML=`<div class="center" style="padding-top:8vh"><p style="letter-spacing:.2em" dir="ltr">My Paradise</p><h1>جَنَّتِي</h1>${S.name?`<button class="hello" data-go="profile">${S.av} أهلًا ${g("يا بطل","يا بطلة")}: <b>${nm()}</b></button>`:""}<p style="margin:6px 0 18px">ابنِ جنّتك الخيالية بالأعمال الصالحة</p>${garden(lastWorld())}<button class="btn" data-go="${!S.name?"profile":N()?"map":"how"}">${N()?"أكمل رحلتك":"ابدأ رحلتك"}</button>${N()?'<button class="btn ghost" data-go="how">كيف تلعب؟</button>':""}</div>`;
 V.profile=s=>{const first=!S.name;
   const pick=(k,list)=>list.map(([v,l])=>`<label><input type="radio" name="${k}" value="${v}" ${S[k]===v?"checked":""}><span>${l}</span></label>`).join("");
-  s.innerHTML=`<form class="card center"><h2>ملفي الشخصي</h2><label for="nm"><b>ما اسمك؟</b></label><input class="field" id="nm" maxlength="30" required autocomplete="given-name" value="${nm()}" placeholder="اكتب اسمك هنا"><div class="picks">${pick("g",[["m","بطل"],["f","بطلة"]])}</div><p><b>اختر صورتك</b></p><div class="picks">${pick("av",["🧒","👦","👧","🦁","🦋","🌟","🐝","🕊️"].map(a=>[a,a]))}</div>${first?"":`<p>⭐ ${ar(S.done*150)} نقطة · 🏅 ${ar(S.done)} شارة · المستوى ${ar(S.done)}</p>`}<button class="btn">${first?"هيا نبدأ":"حفظ"}</button></form>`;
-  const f=s.querySelector("form");f.onsubmit=e=>{e.preventDefault();const n=f.nm.value.trim();if(!n){f.nm.value="";f.nm.reportValidity();return}S.name=n;S.g=f.elements.g.value;S.av=f.elements.av.value;save();go(first&&!S.done?"how":"map")}};
-V.how=s=>s.innerHTML=`<div class="card"><h2>كيف تلعب؟</h2>${["اقرأ مهمّتك في كل مرحلة وأنجزها في الواقع","أجب عن سؤال المرحلة؛ والخطأ لا عقاب عليه، فحاول من جديد","افتح هديّتك وشاهد جنّتك الخيالية تكبر"].map((t,i)=>`<div class="task"><b>${ar(i+1)}.</b> ${t}</div>`).join("")}<p class="note">هذه اللعبة خيال تعليمي جميل يشجّعنا على الأعمال الصالحة، أما حقيقة الجنّة ونعيمها فلا يعلمها إلا الله تعالى.</p><button class="btn" data-go="map">إلى خريطة المراحل</button></div>`;
-V.map=s=>{s.innerHTML=`<h2>خريطة جنّتي</h2><div class="bar" role="progressbar" aria-valuenow="${S.done*10}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.done*10}%"></i></div><p class="center">أنجزت ${ar(S.done)} من ${ar(10)} مراحل</p><div class="map">${L.map((l,i)=>`<button class="node ${i<S.done?"done":i===S.done?"now":""}" data-go="level" data-i="${i}" ${i>S.done?"disabled":""}><span class="n">${i<S.done?"✓":i>S.done?"🔒":ar(i+1)}</span><span><b>${l[1]} ${l[0]}</b><small>${i<S.done?"مكتملة":i===S.done?"مرحلتك الحالية":"مغلقة"}</small></span></button>`).join("")}</div><button class="btn" data-go="daily">🌙 تحدّي اليوم</button><button class="btn ghost" data-go="badges">🏅 الشارات</button><button class="btn ghost" data-go="cover">الغلاف</button>${S.done===10?'<button class="btn ghost" data-go="end">🎉 الاحتفال الكبير</button>':""}`};
+  s.innerHTML=`<form class="card center"><h2>ملفي الشخصي</h2><label for="nm"><b>ما اسمك؟</b></label><input class="field" id="nm" maxlength="30" required autocomplete="given-name" value="${nm()}" placeholder="اكتب اسمك هنا"><div class="picks">${pick("g",[["m","بطل"],["f","بطلة"]])}</div><p><b>اختر صورتك</b></p><div class="picks">${pick("av",["🧒","👦","👧","🦁","🦋","🌟","🐝","🕊️"].map(a=>[a,a]))}</div>${first?"":`<p>⭐ ${ar(N()*150)} نقطة · 🏅 ${ar(N())} شارة</p>`}<button class="btn">${first?"هيا نبدأ":"حفظ"}</button></form>`;
+  const f=s.querySelector("form");f.onsubmit=e=>{e.preventDefault();const n=f.nm.value.trim();if(!n){f.nm.value="";f.nm.reportValidity();return}S.name=n;S.g=f.elements.g.value;S.av=f.elements.av.value;save();go(first&&!N()?"how":"map")}};
+V.how=s=>s.innerHTML=`<div class="card"><h2>كيف تلعب؟</h2>${["اختر أي مرحلة تحبها، وأنجز مهمّتك في الواقع","أجب عن سؤال المرحلة؛ والخطأ لا عقاب عليه، فحاول من جديد","خذ هديّتك وضعها بنفسك في جنّتك، وشاهدها تكبر"].map((t,i)=>`<div class="task"><b>${ar(i+1)}.</b> ${t}</div>`).join("")}<p class="note">هذه اللعبة خيال تعليمي جميل يشجّعنا على الأعمال الصالحة، أما حقيقة الجنّة ونعيمها فلا يعلمها إلا الله تعالى.</p><button class="btn" data-go="map">إلى خريطة المراحل</button></div>`;
+V.map=s=>{const nx=nextUp();s.innerHTML=`<h2>خريطة جنّتي</h2><div class="bar" role="progressbar" aria-valuenow="${N()*5}" aria-valuemin="0" aria-valuemax="100"><i style="width:${N()*5}%"></i></div><p class="center">أنجزت ${ar(N())} من ${ar(L.length)} مرحلة · كل المراحل مفتوحة</p>${WORLDS.map((w,k)=>`<section class="world"><button class="banner" data-go="board" data-i="${k}" style="background-image:linear-gradient(#0002,#021a14d9),url('${img(w[1],640,200)}')"><b>${w[0]}</b><small>${ar(S.comp.filter(i=>Math.floor(i/5)===k).length)} من ${ar(5)} · ادخل الحديقة</small></button><div class="map">${L.slice(k*5,k*5+5).map((l,j)=>{const i=k*5+j;return `<button class="node ${has(i)?"done":i===nx?"now":""}" data-go="level" data-i="${i}"><span class="n">${has(i)?"✓":ar(i+1)}</span><span><b>${l[1]} ${l[0]}</b><small>${has(i)?"مكتملة":i===nx?"ابدأ من هنا":"مفتوحة"}</small></span></button>`}).join("")}</div></section>`).join("")}<button class="btn" data-go="daily">🌙 تحدّي اليوم</button><button class="btn ghost" data-go="badges">🏅 الشارات</button><button class="btn ghost" data-go="cover">الغلاف</button>${N()===L.length?'<button class="btn ghost" data-go="end">🎉 الاحتفال الكبير</button>':""}`};
 
-V.level=(s,i)=>{const l=L[i],t=l[3],prev=i<S.done;
+V.level=(s,i)=>{const l=L[i],t=l[3],prev=has(i);
   s.innerHTML=`<div class="card"><p class="center">المرحلة ${ar(i+1)}</p><h2>${l[1]} ${l[0]}</h2><b>مهمّتك</b>${t.map((x,j)=>Array.isArray(x)?`<div class="task"><span>اضغط مع كل ذِكر</span><button class="tap" data-j="${j}"></button></div>`:`<label class="task check"><input type="checkbox" data-j="${j}" ${prev||S.checks[i+"-"+j]?"checked":""}> ${x}</label>`).join("")}<button class="btn" id="next">أنجزت المهمّة، هيا للسؤال</button></div>`;
   const ok=()=>t.every((x,j)=>prev||(Array.isArray(x)?(S.taps[i+"-"+j]||0)>=x[1]:S.checks[i+"-"+j]));
   const paint=()=>{s.querySelectorAll(".tap").forEach(b=>{const j=b.dataset.j,[w,n]=t[j],v=prev?n:Math.min(S.taps[i+"-"+j]||0,n);b.classList.toggle("full",v>=n);b.innerHTML=`<i style="width:${v/n*100}%"></i><span>${w}</span><b>${v>=n?"✓":ar(v)+" / "+ar(n)}</b>`});$("#next").disabled=!ok()};
@@ -157,18 +187,34 @@ V.quiz=(s,i)=>{const l=L[i];
   s.innerHTML=`<div class="card"><p class="center">سؤال المرحلة ${ar(i+1)}</p><h2>${l[4]}</h2>${l[5].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<p id="msg" class="center" role="status"></p><button class="btn ghost" style="color:var(--ink);border-color:#0b6b4f44" data-go="level" data-i="${i}">رجوع للمهمّة</button></div>`;
   let locked=false;
   s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(locked)return;if(+b.dataset.j!==l[6]){b.classList.add("bad");b.disabled=true;tone(200);$("#msg").textContent="لا بأس، حاول مرة أخرى! تلميح: "+l[8];return}
-    locked=true;b.classList.add("good");const first=i===S.done;if(first){S.done++;save()}setTimeout(()=>go("win",i),600)})};
+    locked=true;b.classList.add("good");if(!has(i)){S.comp.push(i);save()}setTimeout(()=>go("win",i),600)})};
 
-V.win=(s,i)=>{const l=L[i];s.innerHTML=`<div class="card center"><h2>${g("أحسنت","أحسنتِ")}!</h2><p class="who">${S.av} ${nm()}</p><p><b>${CHEER[i](nm())}</b></p><p>الإجابة الصحيحة: <b>${l[7]}</b></p><div style="font-size:5rem" class="pop">${l[1]}</div><p>شارة جديدة: <b>«${l[2]}»</b><br>+${ar(150)} نقطة</p><button class="btn" data-go="board">🎁 افتح هديّتك</button></div>`;party()};
+V.win=(s,i)=>{const l=L[i],w=Math.floor(i/5),full=S.comp.filter(k=>Math.floor(k/5)===w).length===5;
+  s.innerHTML=`<div class="card center"><h2>${g("أحسنت","أحسنتِ")}!</h2><p class="who">${S.av} ${nm()}</p><p><b>${CHEER[i](nm())}</b></p><p>الإجابة الصحيحة: <b>${l[7]}</b></p>${i===11?'<p class="task">قال النبي ﷺ: «من قال: سبحان الله العظيم وبحمده، غُرست له نخلة في الجنّة» رواه الترمذي</p>':""}<p>شارة جديدة: <b>${l[1]} «${l[2]}»</b> · +${ar(150)} نقطة</p><p>هديّتك لحديقتك الخيالية:</p><div class="tray">${gifts(i).map(x=>`<span class="pick pop"><img src="${img(GIFT[x.k][1],160,200)}" alt="">${GIFT[x.k][0]}</span>`).join("")}</div>${full?`<p><b>🎉 اكتملت «${WORLDS[w][0]}»!</b></p>`:""}<button class="btn" data-go="board" data-i="${w}">🌱 ازرع هديّتك في جنّتك</button></div>`;party()};
 
-V.board=s=>{const d=S.done,st=[["القصور المفتوحة",sum(9)],["النخيل المزروع",sum(10)],["الحدائق",sum(11)],["الأنهار",sum(12)],["الأرض (فدّان خيالي)",sum(13)],["عدّاد الذكر",sum(14)],["تقدّم القرآن",d*10]];
-  s.innerHTML=`<h2>جنّتي</h2>${garden()}<p class="center">${g("البنّاء الصغير","البنّاءة الصغيرة")} · المستوى ${ar(d)} من ${ar(10)}</p><div class="stats">${st.map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===6?"٪":""}</b>${k}</div>`).join("")}</div><p class="center">${d<10?"الإنجاز التالي: «"+L[d][2]+"»":"أنجزت كل الشارات!"}</p><button class="btn" data-go="${d<10?"level":"end"}" data-i="${d}">${d<10?"المرحلة "+ar(d+1):"الاحتفال الكبير"}</button>`};
-V.badges=s=>s.innerHTML=`<h2>شارات الإنجاز</h2><div class="badges">${L.map((l,i)=>`<div class="badge ${i<S.done?"":"off"}"><span>${l[1]}</span>${l[2]}</div>`).join("")}</div><button class="btn" data-go="map">الخريطة</button>`;
+V.board=(s,w)=>{if(w<0||w==null)w=lastWorld();let sel=null;
+  const draw=()=>{const bag=worldGifts(w).filter(x=>!S.placed[x.id]);if(!bag.some(x=>x.id===sel))sel=bag[0]?.id??null;const nx=nextUp();
+    s.innerHTML=`<h2>جنّتي</h2><div class="tabs">${WORLDS.map((x,k)=>`<button class="chip ${k===w?"on":""}" data-w="${k}">${x[0]}</button>`).join("")}</div>${garden(w,true)}<p class="center" role="status" id="hint">${bag.length?"اختر هديّة ثم المس المكان الذي تحبه في حديقتك 👇":worldGifts(w).length?"اسحب هداياك لترتّبها، والمسها لتذكر الله":"أنجز مرحلة من هذه الحديقة لتحصل على هداياك"}</p>${bag.length?`<div class="tray">${bag.map(x=>`<button class="pick ${x.id===sel?"on":""}" data-pick="${x.id}"><img src="${img(GIFT[x.k][1],160,200)}" alt="">${GIFT[x.k][0]}</button>`).join("")}</div><button class="btn ghost" id="auto">ضعها لي</button>`:""}<div class="stats">${[["النخيل",sum(10)],["الحدائق",sum(11)],["الأنهار",sum(12)],["القصور",sum(9)],["عدّاد الذكر",sum(14)],["تقدّم الرحلة",N()*5]].map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===5?"٪":""}</b>${k}</div>`).join("")}</div>${nx<0?'<button class="btn" data-go="end">الاحتفال الكبير</button>':`<button class="btn" data-go="level" data-i="${nx}">المرحلة التالية: ${L[nx][0]}</button>`}<p class="note">هذه حديقة خيالية تشجّعنا على الخير. وفي الحديث القدسي: «أعددتُ لعبادي الصالحين ما لا عينٌ رأت، ولا أذنٌ سمعت، ولا خطر على قلب بشر» متفق عليه.</p>`;
+    wire()};
+  const spot=(x,y)=>[Math.round(Math.min(92,Math.max(8,x))),Math.round(Math.min(88,Math.max(45,y)))];
+  const wire=()=>{const sc=s.querySelector(".scene");
+    const at=e=>{const r=sc.getBoundingClientRect();return spot((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
+    s.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{w=+b.dataset.w;draw()});
+    s.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{sel=b.dataset.pick;s.querySelectorAll("[data-pick]").forEach(x=>x.classList.toggle("on",x===b))});
+    sc.onclick=e=>{if(e.target.closest(".gift")||!sel)return;S.placed[sel]=at(e);save();tone(660);setTimeout(()=>tone(880),120);draw()};
+    const auto=s.querySelector("#auto");if(auto)auto.onclick=()=>{worldGifts(w).filter(x=>!S.placed[x.id]).forEach(x=>{const[a,n]=x.id.split("-").map(Number),k=(a%5)*2+n;S.placed[x.id]=spot(12+(k%5)*19+(k>4?8:0),k>4?80:58)});save();party();draw()};
+    s.querySelectorAll(".gift").forEach(b=>{let moved=false,start=null;
+      b.onpointerdown=e=>{start=[e.clientX,e.clientY];moved=false;b.setPointerCapture(e.pointerId)};
+      b.onpointermove=e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<8&&!moved)return;moved=true;const[x,y]=at(e);b.style.left=x+"%";b.style.top=y+"%";S.placed[b.dataset.id]=[x,y]};
+      b.onpointerup=b.onpointercancel=()=>{start=null;if(moved){save();draw()}};
+      b.onclick=()=>{if(moved)return;sc.querySelector(".bubble")?.remove();const q=document.createElement("span");q.className="bubble";q.textContent=GIFT[b.dataset.k][2];q.style.top=Math.max(8,parseFloat(b.style.top)-30)+"%";sc.append(q);setTimeout(()=>q.remove(),2200);b.classList.remove("wiggle");void b.offsetWidth;b.classList.add("wiggle");tone(784)}})};
+  draw()};
+V.badges=s=>s.innerHTML=`<h2>شارات الإنجاز</h2><div class="badges">${L.map((l,i)=>`<div class="badge ${has(i)?"":"off"}"><span>${l[1]}</span>${l[2]}</div>`).join("")}</div><button class="btn" data-go="map">الخريطة</button>`;
 V.daily=s=>{const today=new Date().toDateString();if(S.day!==today){S.day=today;S.daily=[];save()}
   s.innerHTML=`<div class="card"><h2>تحدّي اليوم</h2>${DAILY.map((t,i)=>`<label class="task check"><input type="checkbox" data-j="${i}" ${S.daily[i]?"checked":""}> ${t}</label>`).join("")}<p class="center" id="c"></p><button class="btn" data-go="map">الخريطة</button></div>`;
   const all=()=>DAILY.every((_,i)=>S.daily[i]),paint=()=>$("#c").textContent=all()?"ما شاء الله! أتممت تحدّي اليوم 🌟":"أنجزت "+ar(S.daily.filter(Boolean).length)+" من "+ar(DAILY.length);
   s.querySelectorAll("input").forEach(c=>c.onchange=()=>{S.daily[c.dataset.j]=c.checked;save();paint();if(all())party()});paint()};
-V.end=s=>{if(!S.name)return go("profile");s.innerHTML=`<div class="center"><h2>ألف مبارك!</h2><div class="card cert"><div style="font-size:4rem">${S.av}</div><p>🏆 شهادة تقدير إلى ${title()}</p><p class="who">${nm()}</p><p>${g("لقد أضأت","لقد أضأتِ")} رحلتك بالذكر والقرآن، وصبرت حتى اكتملت جنّتك الخيالية.<br>قلبك الذاكر كنزٌ غالٍ، وهمّتك تستحق كل التصفيق 👏<br><b>جعلك الله من أهل الجنّة، وبارك فيك وفي والديك.</b></p><p>${g("واصل","واصلي")} قراءة القرآن وذكر الله كل يوم، و${g("تسابق","تسابقي")} في الخيرات.</p></div>${garden()}<div class="card" style="margin-top:14px"><h2>شكر وتقدير</h2><p>برمجة وتصميم<br><b>المستر محمد بهاء</b></p><p dir="ltr">Developed &amp; Designed by<br><b>Mr. Mohamed Bahaa</b></p></div><button class="btn" id="again">العب من جديد</button></div>`;party();
+V.end=s=>{if(!S.name)return go("profile");s.innerHTML=`<div class="center"><h2>ألف مبارك!</h2><div class="card cert"><div style="font-size:4rem">${S.av}</div><p>🏆 شهادة تقدير إلى ${title()}</p><p class="who">${nm()}</p><p>${g("لقد أضأت","لقد أضأتِ")} رحلتك بالذكر والقرآن، وصبرت حتى اكتملت جنّتك الخيالية.<br>قلبك الذاكر كنزٌ غالٍ، وهمّتك تستحق كل التصفيق 👏<br><b>جعلك الله من أهل الجنّة، وبارك فيك وفي والديك.</b></p><p>${g("واصل","واصلي")} قراءة القرآن وذكر الله كل يوم، و${g("تسابق","تسابقي")} في الخيرات.</p></div>${WORLDS.map((_,k)=>garden(k)).join("<br>")}<div class="card" style="margin-top:14px"><h2>شكر وتقدير</h2><p>تصميم وفكرة<br><b>مستر محمد بهاء</b></p></div><button class="btn" id="again">العب من جديد</button></div>`;party();
   $("#again").onclick=()=>{if(confirm("سيتم مسح تقدّمك والبدء من جديد. متأكد؟")){S={...fresh(),mute:S.mute,name:S.name,av:S.av,g:S.g};save();go("cover")}}};
 go("cover");
 </script>
