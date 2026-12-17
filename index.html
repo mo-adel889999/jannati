@@ -85,16 +85,18 @@ button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .scene.build{cursor:crosshair}
 .sparks{position:absolute;inset:0;z-index:99;pointer-events:none}.sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd36b99;animation:twinkle 3s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:0;transform:translateY(8px)}50%{opacity:1;transform:translateY(-8px)}}
 .tag{position:absolute;z-index:100;top:8px;inset-inline-start:8px;background:#021a14b3;border-radius:99px;padding:2px 12px;font-size:.8rem;color:#fff}
-.gift{position:absolute;width:15%;min-width:48px;aspect-ratio:4/5;padding:0;background:none;transform:translate(-50%,-70%) scale(var(--s));filter:drop-shadow(0 8px 5px #0009);touch-action:none;animation:plant .6s cubic-bezier(.2,1.6,.4,1) both}
+.gift{position:absolute;padding:0;background:none;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(var(--s));touch-action:none;animation:plant 1s cubic-bezier(.2,1.4,.4,1) both;line-height:0}
+.gift::before{content:"";position:absolute;left:8%;right:8%;bottom:-3%;height:14%;background:radial-gradient(closest-side,#0009,transparent);border-radius:50%}
 .scene:not(.build) .gift{pointer-events:none}
-.gift img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 10px 10px;border:2px solid var(--gold);display:block;pointer-events:none}
-@keyframes plant{from{opacity:0;transform:translate(-50%,-110%) scale(.2)}}
-.gift.wiggle img{animation:wig .6s}@keyframes wig{25%{transform:rotate(-8deg) scale(1.15)}75%{transform:rotate(8deg) scale(1.15)}}
+.gift img{position:relative;width:100%;height:auto;display:block;pointer-events:none;transform-origin:50% 100%}
+@keyframes plant{from{opacity:0;transform:translate(-50%,-100%) scale(.05)}}
+.gift[data-k=palm] img,.gift[data-k=fruit] img,.gift[data-k=rose] img{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.gift.wiggle img{animation:wig .6s!important}@keyframes wig{25%{transform:rotate(-6deg) scale(1.08)}75%{transform:rotate(6deg) scale(1.08)}}
 .bubble{position:absolute;z-index:101;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--green);font-weight:800;border-radius:99px;padding:4px 16px;white-space:nowrap;max-width:96%;font-size:.9rem;pointer-events:none;animation:in .3s both}
 .tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
 .pick{display:grid;justify-items:center;gap:2px;padding:6px;border-radius:16px;background:#ffffff14;color:inherit;font-size:.8rem;border:2px solid transparent;min-width:72px}
 .card .pick{background:#0b6b4f14}.pick.on{border-color:var(--gold);background:#e0b23a33}
-.pick img{width:56px;height:70px;object-fit:cover;border-radius:999px 999px 8px 8px;border:2px solid var(--gold)}
+.pick img{width:72px;height:72px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 4px #0006)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.tabs .chip{white-space:nowrap;flex:none}.tabs .on{background:var(--gold);color:#2b1d00;font-weight:800}
 .world{margin-top:18px}.banner{display:grid;align-content:end;width:100%;min-height:110px;border-radius:20px;background-size:cover;background-position:center;color:#fff;text-align:start;padding:10px 16px}.banner b{font-size:1.25rem;color:#ffd973}
 footer{text-align:center;font-size:.8rem;opacity:.65;margin-top:24px}
@@ -140,16 +142,19 @@ const has=i=>S.comp.includes(i),N=()=>S.comp.length,nextUp=()=>L.findIndex((_,i)
 const img=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}&h=${h}`;
 // real photos, one per world and one per gift kind (Unsplash license)
 const WORLDS=[["المرج الأخضر","1495107334309-fcf20504a5ab"],["وادي النخيل والأنهار","1785081088443-8bb3657d4992"],["روضة الزهور","1596086221164-c8a4cac55e27"],["حديقة الشلالات","1564500601744-d5dfe4e7ab72"]];
-const GIFT={palm:["نخلة","1719735632174-90c3b4a16137","سبحان الله العظيم وبحمده"],rose:["ورود","1531874824027-2a0d33bd6338","الحمد لله"],water:["عين ماء","1482685945432-29a7abf2f466","سبحان الله"],fountain:["نافورة","1623522893241-9551cac302c4","الله أكبر"],fruit:["شجرة مثمرة","1597714026720-8f74c62310ba","الحمد لله رب العالمين"],bird:["طائر","1518992028580-6d57bd80f2dd","سبحان الله وبحمده"],lamp:["فانوس","1555488205-d5e67846cf40","لا إله إلا الله"]};
+// gift sprites: modelled in Rhino 9, rendered with transparent background. [name, width % of scene, dhikr]
+const GIFT={palm:["نخلة",30,"سبحان الله العظيم وبحمده"],rose:["شجيرة ورد",18,"الحمد لله"],water:["عين ماء",27,"سبحان الله"],fountain:["نافورة",25,"الله أكبر"],fruit:["شجرة مثمرة",29,"الحمد لله رب العالمين"],bird:["طائر",17,"سبحان الله وبحمده"],lamp:["فانوس",10,"لا إله إلا الله"]};
+const sprite=k=>`assets/${k}.webp`;
 const KINDS=Object.keys(GIFT),gifts=i=>[KINDS[i%7],KINDS[(i+3)%7]].map((k,n)=>({id:i+"-"+n,k}));
 const worldGifts=w=>S.comp.filter(i=>Math.floor(i/5)===w).flatMap(gifts);
 let AC;function tone(f){if(S.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
 function party(){const e=["✨","🌸","⭐","🌿"];for(let i=0;i<36;i++){const p=document.createElement("span");p.className="confetti";p.textContent=e[i%4];p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.append(p);setTimeout(()=>p.remove(),5000)}[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f),i*130))}
 
+const depth=y=>(.6+Math.max(0,y-60)/65).toFixed(2);
 function garden(w,build){
   const n=S.comp.filter(i=>Math.floor(i/5)===w).length;
-  const placed=worldGifts(w).filter(x=>S.placed[x.id]).map(x=>{const[px,py]=S.placed[x.id],[name,id]=GIFT[x.k];
-    return `<button class="gift" data-id="${x.id}" data-k="${x.k}" aria-label="${name}" style="left:${px}%;top:${py}%;--s:${(.7+(py-45)/80).toFixed(2)};z-index:${Math.round(py)}" ${build?"":"tabindex=-1"}><img src="${img(id,160,200)}" alt="" draggable="false"></button>`}).join("");
+  const placed=worldGifts(w).filter(x=>S.placed[x.id]).map(x=>{const[px,py]=S.placed[x.id],[name,wid]=GIFT[x.k];
+    return `<button class="gift" data-id="${x.id}" data-k="${x.k}" aria-label="${name}" style="left:${px}%;top:${py}%;width:${wid}%;--s:${depth(py)};z-index:${Math.round(py)}" ${build?"":"tabindex=-1"}><img src="${sprite(x.k)}" alt="" draggable="false"></button>`}).join("");
   const sparks=Array.from({length:4+n*4},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+17)%90}%;animation-delay:${(i%7)*.4}s"></i>`).join("");
   return `<figure class="scene ${build?"build":""}" style="--f:saturate(${.35+n*.19}) brightness(${.7+n*.07})"><img class="bg" src="${img(WORLDS[w][1],900,765)}" alt="${WORLDS[w][0]}" onerror="this.hidden=true"><div class="sparks" aria-hidden="true">${sparks}</div>${placed}<span class="tag">${WORLDS[w][0]} · ${ar(n)}/${ar(5)}</span></figure>`;
 }
@@ -190,24 +195,24 @@ V.quiz=(s,i)=>{const l=L[i];
     locked=true;b.classList.add("good");if(!has(i)){S.comp.push(i);save()}setTimeout(()=>go("win",i),600)})};
 
 V.win=(s,i)=>{const l=L[i],w=Math.floor(i/5),full=S.comp.filter(k=>Math.floor(k/5)===w).length===5;
-  s.innerHTML=`<div class="card center"><h2>${g("أحسنت","أحسنتِ")}!</h2><p class="who">${S.av} ${nm()}</p><p><b>${CHEER[i](nm())}</b></p><p>الإجابة الصحيحة: <b>${l[7]}</b></p>${i===11?'<p class="task">قال النبي ﷺ: «من قال: سبحان الله العظيم وبحمده، غُرست له نخلة في الجنّة» رواه الترمذي</p>':""}<p>شارة جديدة: <b>${l[1]} «${l[2]}»</b> · +${ar(150)} نقطة</p><p>هديّتك لحديقتك الخيالية:</p><div class="tray">${gifts(i).map(x=>`<span class="pick pop"><img src="${img(GIFT[x.k][1],160,200)}" alt="">${GIFT[x.k][0]}</span>`).join("")}</div>${full?`<p><b>🎉 اكتملت «${WORLDS[w][0]}»!</b></p>`:""}<button class="btn" data-go="board" data-i="${w}">🌱 ازرع هديّتك في جنّتك</button></div>`;party()};
+  s.innerHTML=`<div class="card center"><h2>${g("أحسنت","أحسنتِ")}!</h2><p class="who">${S.av} ${nm()}</p><p><b>${CHEER[i](nm())}</b></p><p>الإجابة الصحيحة: <b>${l[7]}</b></p>${i===11?'<p class="task">قال النبي ﷺ: «من قال: سبحان الله العظيم وبحمده، غُرست له نخلة في الجنّة» رواه الترمذي</p>':""}<p>شارة جديدة: <b>${l[1]} «${l[2]}»</b> · +${ar(150)} نقطة</p><p>هديّتك لحديقتك الخيالية:</p><div class="tray">${gifts(i).map(x=>`<span class="pick pop"><img src="${sprite(x.k)}" alt="">${GIFT[x.k][0]}</span>`).join("")}</div>${full?`<p><b>🎉 اكتملت «${WORLDS[w][0]}»!</b></p>`:""}<button class="btn" data-go="board" data-i="${w}">🌱 ازرع هديّتك في جنّتك</button></div>`;party()};
 
 V.board=(s,w)=>{if(w<0||w==null)w=lastWorld();let sel=null;
   const draw=()=>{const bag=worldGifts(w).filter(x=>!S.placed[x.id]);if(!bag.some(x=>x.id===sel))sel=bag[0]?.id??null;const nx=nextUp();
-    s.innerHTML=`<h2>جنّتي</h2><div class="tabs">${WORLDS.map((x,k)=>`<button class="chip ${k===w?"on":""}" data-w="${k}">${x[0]}</button>`).join("")}</div>${garden(w,true)}<p class="center" role="status" id="hint">${bag.length?"اختر هديّة ثم المس المكان الذي تحبه في حديقتك 👇":worldGifts(w).length?"اسحب هداياك لترتّبها، والمسها لتذكر الله":"أنجز مرحلة من هذه الحديقة لتحصل على هداياك"}</p>${bag.length?`<div class="tray">${bag.map(x=>`<button class="pick ${x.id===sel?"on":""}" data-pick="${x.id}"><img src="${img(GIFT[x.k][1],160,200)}" alt="">${GIFT[x.k][0]}</button>`).join("")}</div><button class="btn ghost" id="auto">ضعها لي</button>`:""}<div class="stats">${[["النخيل",sum(10)],["الحدائق",sum(11)],["الأنهار",sum(12)],["القصور",sum(9)],["عدّاد الذكر",sum(14)],["تقدّم الرحلة",N()*5]].map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===5?"٪":""}</b>${k}</div>`).join("")}</div>${nx<0?'<button class="btn" data-go="end">الاحتفال الكبير</button>':`<button class="btn" data-go="level" data-i="${nx}">المرحلة التالية: ${L[nx][0]}</button>`}<p class="note">هذه حديقة خيالية تشجّعنا على الخير. وفي الحديث القدسي: «أعددتُ لعبادي الصالحين ما لا عينٌ رأت، ولا أذنٌ سمعت، ولا خطر على قلب بشر» متفق عليه.</p>`;
+    s.innerHTML=`<h2>جنّتي</h2><div class="tabs">${WORLDS.map((x,k)=>`<button class="chip ${k===w?"on":""}" data-w="${k}">${x[0]}</button>`).join("")}</div>${garden(w,true)}<p class="center" role="status" id="hint">${bag.length?"اختر هديّة ثم المس المكان الذي تحبه في حديقتك 👇":worldGifts(w).length?"اسحب هداياك لترتّبها، والمسها لتذكر الله":"أنجز مرحلة من هذه الحديقة لتحصل على هداياك"}</p>${bag.length?`<div class="tray">${bag.map(x=>`<button class="pick ${x.id===sel?"on":""}" data-pick="${x.id}"><img src="${sprite(x.k)}" alt="">${GIFT[x.k][0]}</button>`).join("")}</div><button class="btn ghost" id="auto">ضعها لي</button>`:""}<div class="stats">${[["النخيل",sum(10)],["الحدائق",sum(11)],["الأنهار",sum(12)],["القصور",sum(9)],["عدّاد الذكر",sum(14)],["تقدّم الرحلة",N()*5]].map(([k,v],i)=>`<div class="stat"><b>${ar(v)}${i===5?"٪":""}</b>${k}</div>`).join("")}</div>${nx<0?'<button class="btn" data-go="end">الاحتفال الكبير</button>':`<button class="btn" data-go="level" data-i="${nx}">المرحلة التالية: ${L[nx][0]}</button>`}<p class="note">هذه حديقة خيالية تشجّعنا على الخير. وفي الحديث القدسي: «أعددتُ لعبادي الصالحين ما لا عينٌ رأت، ولا أذنٌ سمعت، ولا خطر على قلب بشر» متفق عليه.</p>`;
     wire()};
-  const spot=(x,y)=>[Math.round(Math.min(92,Math.max(8,x))),Math.round(Math.min(88,Math.max(45,y)))];
+  const spot=(x,y)=>[Math.round(Math.min(92,Math.max(8,x))),Math.round(Math.min(96,Math.max(62,y)))];
   const wire=()=>{const sc=s.querySelector(".scene");
     const at=e=>{const r=sc.getBoundingClientRect();return spot((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
     s.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{w=+b.dataset.w;draw()});
     s.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{sel=b.dataset.pick;s.querySelectorAll("[data-pick]").forEach(x=>x.classList.toggle("on",x===b))});
     sc.onclick=e=>{if(e.target.closest(".gift")||!sel)return;S.placed[sel]=at(e);save();tone(660);setTimeout(()=>tone(880),120);draw()};
-    const auto=s.querySelector("#auto");if(auto)auto.onclick=()=>{worldGifts(w).filter(x=>!S.placed[x.id]).forEach(x=>{const[a,n]=x.id.split("-").map(Number),k=(a%5)*2+n;S.placed[x.id]=spot(12+(k%5)*19+(k>4?8:0),k>4?80:58)});save();party();draw()};
-    s.querySelectorAll(".gift").forEach(b=>{let moved=false,start=null;
-      b.onpointerdown=e=>{start=[e.clientX,e.clientY];moved=false;b.setPointerCapture(e.pointerId)};
-      b.onpointermove=e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<8&&!moved)return;moved=true;const[x,y]=at(e);b.style.left=x+"%";b.style.top=y+"%";S.placed[b.dataset.id]=[x,y]};
+    const auto=s.querySelector("#auto");if(auto)auto.onclick=()=>{worldGifts(w).filter(x=>!S.placed[x.id]).forEach(x=>{const[a,n]=x.id.split("-").map(Number),k=(a%5)*2+n;S.placed[x.id]=spot(12+(k%5)*19+(k>4?7:0),(k>4?92:73)+(k%2)*3)});save();party();draw()};
+    s.querySelectorAll(".gift").forEach(b=>{let moved=false,start=null,off=[0,0];
+      b.onpointerdown=e=>{start=[e.clientX,e.clientY];moved=false;const r=sc.getBoundingClientRect(),[px,py]=S.placed[b.dataset.id];off=[px-(e.clientX-r.left)/r.width*100,py-(e.clientY-r.top)/r.height*100];b.setPointerCapture(e.pointerId)};
+      b.onpointermove=e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<8&&!moved)return;moved=true;const r=sc.getBoundingClientRect(),[x,y]=spot((e.clientX-r.left)/r.width*100+off[0],(e.clientY-r.top)/r.height*100+off[1]);b.style.left=x+"%";b.style.top=y+"%";b.style.setProperty("--s",depth(y));b.style.zIndex=y;S.placed[b.dataset.id]=[x,y]};
       b.onpointerup=b.onpointercancel=()=>{start=null;if(moved){save();draw()}};
-      b.onclick=()=>{if(moved)return;sc.querySelector(".bubble")?.remove();const q=document.createElement("span");q.className="bubble";q.textContent=GIFT[b.dataset.k][2];q.style.top=Math.max(8,parseFloat(b.style.top)-30)+"%";sc.append(q);setTimeout(()=>q.remove(),2200);b.classList.remove("wiggle");void b.offsetWidth;b.classList.add("wiggle");tone(784)}})};
+      b.onclick=()=>{if(moved)return;sc.querySelector(".bubble")?.remove();const q=document.createElement("span");q.className="bubble";q.textContent=GIFT[b.dataset.k][2];q.style.top=Math.max(9,parseFloat(b.style.top)-34)+"%";sc.append(q);setTimeout(()=>q.remove(),2200);b.classList.remove("wiggle");void b.offsetWidth;b.classList.add("wiggle");tone(784)}})};
   draw()};
 V.badges=s=>s.innerHTML=`<h2>شارات الإنجاز</h2><div class="badges">${L.map((l,i)=>`<div class="badge ${has(i)?"":"off"}"><span>${l[1]}</span>${l[2]}</div>`).join("")}</div><button class="btn" data-go="map">الخريطة</button>`;
 V.daily=s=>{const today=new Date().toDateString();if(S.day!==today){S.day=today;S.daily=[];save()}
